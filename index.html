@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>banco · gestionale di magazzino e ordini (demo)</title>
+<meta name="description" content="Demo di un gestionale su misura per una piccola ferramenta: articoli, giacenze dai movimenti, ordini clienti con stati, riordino, clienti, DDT. Funziona nel browser, dati di fantasia.">
+<link rel="stylesheet" href="css/banco.css">
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="marchio">banco</div>
+    <div class="azienda" id="azienda"></div>
+    <nav aria-label="Principale" id="menu">
+      <a href="#/oggi">Oggi</a>
+      <a href="#/ordini">Ordini clienti <span class="conta" id="conta-ritardo" hidden></span></a>
+      <a href="#/articoli">Articoli</a>
+      <a href="#/riordino">Da riordinare <span class="conta" id="conta-riordino" hidden></span></a>
+      <a href="#/movimenti">Movimenti</a>
+      <a href="#/clienti">Clienti</a>
+    </nav>
+    <div class="piede-nav">Dati di fantasia salvati nel browser · <button type="button" id="ripristina">Ripristina la demo</button></div>
+  </aside>
+  <main id="vista" tabindex="-1"></main>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

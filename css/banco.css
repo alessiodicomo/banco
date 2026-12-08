@@ -1,0 +1,104 @@
+:root {
+  --sfondo: #F6F7F8; --superficie: #FFFFFF; --superficie-2: #EEF0F2; --bordo: #1A1F2414; --bordo-forte: #1A1F2429;
+  --testo: #1A1F24; --testo-2: #545D66; --accento: #1D5FA8; --accento-scuro: #174C87; --su-accento: #FFFFFF;
+  --neutro: #EEF0F2; --neutro-t: #3F4850; --informazione: #E6EFFA; --informazione-t: #1D4F8A;
+  --successo: #E5F3EA; --successo-t: #1F6B3A; --attenzione: #FBF0DC; --attenzione-t: #8A5A0B; --errore: #FBE7E5; --errore-t: #A12A1D;
+  --raggio: 6px; --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--sfondo); color: var(--testo); font: 400 14px/1.45 var(--font) }
+button, input, select, textarea { font: inherit; color: inherit }
+a { color: var(--accento) }
+:focus-visible { outline: 2px solid var(--accento); outline-offset: 2px }
+
+.app { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh }
+aside { background: var(--superficie); border-right: 1px solid var(--bordo); padding: 16px 12px; position: sticky; top: 0; height: 100vh }
+.marchio { font-weight: 600; font-size: 16px; padding: 0 8px 4px }
+.azienda { color: var(--testo-2); font-size: 12px; padding: 0 8px; margin-bottom: 24px }
+nav a { display: flex; justify-content: space-between; align-items: center; height: 36px; padding: 0 8px; border-radius: var(--raggio); color: var(--testo-2); text-decoration: none; margin-bottom: 2px }
+nav a[aria-current="page"] { background: var(--superficie-2); color: var(--testo); font-weight: 500 }
+nav a .conta { font-size: 12px; font-variant-numeric: tabular-nums; background: var(--errore); color: var(--errore-t); border-radius: 999px; padding: 0 7px }
+.piede-nav { position: absolute; bottom: 16px; left: 12px; right: 12px; font-size: 12px; color: var(--testo-2) }
+.piede-nav button { all: unset; cursor: pointer; color: var(--accento); text-decoration: underline }
+
+main { padding: 24px 32px 48px; max-width: 1240px; width: 100%; min-width: 0 }
+.testata { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px; flex-wrap: wrap }
+h1 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -.01em }
+h2 { font-size: 15px; font-weight: 600; margin: 0 0 12px }
+.sotto { color: var(--testo-2); margin: 4px 0 0 }
+.azioni { display: flex; gap: 8px; flex-wrap: wrap }
+
+.btn { height: 34px; padding: 0 14px; border-radius: var(--raggio); border: 1px solid var(--bordo-forte); background: var(--superficie); cursor: pointer; font-weight: 500; display: inline-flex; align-items: center; text-decoration: none; color: var(--testo) }
+.btn:hover { background: var(--superficie-2) }
+.btn.primario { background: var(--accento); color: var(--su-accento); border-color: transparent }
+.btn.primario:hover { background: var(--accento-scuro) }
+.btn:disabled { opacity: .5; cursor: not-allowed }
+
+.kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; margin-bottom: 20px }
+.kpi a { display: block; text-decoration: none; color: inherit; background: var(--superficie); border: 1px solid var(--bordo); border-radius: 8px; padding: 14px 16px }
+.kpi a:hover { border-color: var(--bordo-forte) }
+.kpi .e { color: var(--testo-2); font-size: 13px }
+.kpi .v { font-size: 24px; font-weight: 500; margin-top: 4px; font-variant-numeric: tabular-nums }
+.kpi .v.male { color: var(--errore-t) }
+
+.griglia-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
+.pannello { background: var(--superficie); border: 1px solid var(--bordo); border-radius: 8px; padding: 16px }
+.coda li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--bordo) }
+.coda { list-style: none; margin: 0; padding: 0 }
+.coda li:last-child { border-bottom: 0 }
+.coda .chi { min-width: 0 }
+.coda .chi b { font-weight: 500 }
+.coda small { color: var(--testo-2); display: block }
+.vuoto { color: var(--testo-2); padding: 24px 0; text-align: center }
+
+.barra { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap }
+.barra input[type=search] { height: 34px; width: 260px; max-width: 100%; padding: 0 12px; border-radius: var(--raggio); border: 1px solid var(--bordo-forte); background: var(--superficie) }
+.barra select { height: 34px; border-radius: var(--raggio); border: 1px solid var(--bordo-forte); background: var(--superficie); padding: 0 8px }
+.barra .conta { margin-left: auto; color: var(--testo-2); font-variant-numeric: tabular-nums }
+
+.tabella { background: var(--superficie); border: 1px solid var(--bordo); border-radius: 8px; overflow: auto }
+table { border-collapse: collapse; width: 100% }
+th, td { padding: 0 12px; height: 40px; text-align: left; border-bottom: 1px solid var(--bordo); white-space: nowrap }
+th { font-weight: 500; color: var(--testo-2); font-size: 13px; background: var(--superficie); position: sticky; top: 0 }
+tr:last-child td { border-bottom: 0 }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums }
+tbody tr.cliccabile { cursor: pointer }
+tbody tr.cliccabile:hover { background: var(--superficie-2) }
+td .ev { color: var(--errore-t); font-weight: 600 }
+td a { color: var(--testo); font-weight: 500; text-decoration: none }
+
+.st { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap }
+.st.neutro { background: var(--neutro); color: var(--neutro-t) } .st.informazione { background: var(--informazione); color: var(--informazione-t) }
+.st.successo { background: var(--successo); color: var(--successo-t) } .st.attenzione { background: var(--attenzione); color: var(--attenzione-t) }
+.st.errore { background: var(--errore); color: var(--errore-t) }
+
+dl.scheda { display: grid; grid-template-columns: 160px 1fr; gap: 8px 16px; margin: 0 }
+dl.scheda dt { color: var(--testo-2) } dl.scheda dd { margin: 0; font-variant-numeric: tabular-nums }
+.storia { list-style: none; padding: 0; margin: 0; font-size: 13px }
+.storia li { padding: 4px 0; color: var(--testo-2) } .storia b { color: var(--testo); font-weight: 500 }
+
+form.modulo { display: grid; gap: 14px; max-width: 560px }
+form.modulo label { display: grid; gap: 4px; font-weight: 500 }
+form.modulo .aiuto { font-weight: 400; color: var(--testo-2); font-size: 12px }
+form.modulo input, form.modulo select, form.modulo textarea { height: 36px; padding: 0 10px; border: 1px solid var(--bordo-forte); border-radius: var(--raggio); background: var(--superficie) }
+form.modulo .errore { color: var(--errore-t); font-size: 12px; font-weight: 400 }
+.righe-doc input { height: 32px; width: 100%; border: 1px solid var(--bordo-forte); border-radius: 4px; padding: 0 6px }
+.totali { margin-left: auto; width: 320px; margin-top: 12px }
+.totali div { display: flex; justify-content: space-between; padding: 4px 0; font-variant-numeric: tabular-nums }
+.totali .tot { font-weight: 600; font-size: 16px; border-top: 1px solid var(--bordo-forte); padding-top: 8px }
+
+.avviso { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--testo); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 14px; box-shadow: 0 8px 24px #0003; z-index: 10 }
+.nota-demo { font-size: 12px; color: var(--testo-2); margin-top: 32px }
+
+/* DDT stampabile */
+.ddt { background: #fff; color: #000; max-width: 820px; margin: 0 auto; padding: 32px; border: 1px solid var(--bordo); font-size: 13px }
+.ddt header { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 24px }
+.ddt h1 { font-size: 18px } .ddt table th { color: #000 } .ddt .riquadro { border: 1px solid #000; padding: 8px 12px }
+@media print { aside, .testata .azioni, .nota-demo { display: none !important } .app { display: block } main { padding: 0 } .ddt { border: 0 } body { background: #fff } }
+
+@media (max-width: 820px) {
+  .app { grid-template-columns: minmax(0, 1fr) } aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--bordo) }
+  nav { display: flex; overflow-x: auto; gap: 4px } nav a { white-space: nowrap } .piede-nav { position: static; margin-top: 8px }
+  main { padding: 16px } .griglia-2 { grid-template-columns: 1fr } dl.scheda { grid-template-columns: 1fr }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
